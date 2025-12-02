@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>xxx — Web Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#7c5cff;
+  --muted:#9aa4b2;
+  --glass: rgba(255,255,255,0.04);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(124,92,255,0.14), transparent 8%),
+    radial-gradient(1000px 500px at 90% 90%, rgba(0,200,255,0.06), transparent 6%),
+    var(--bg);
+  color:#e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  padding-bottom:80px;
+}
+.container{max-width:1100px;margin:0 auto;padding:36px 20px}
+.header{
+  display:grid;
+  grid-template-columns: 1fr 420px;
+  gap:32px;
+  align-items:center;
+  padding:28px;
+}
+.brand{
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+.logo{
+  width:72px;height:72px;border-radius:18px;background:linear-gradient(135deg,var(--accent),#28c3ff);
+  display:grid;place-items:center;font-weight:800;color:#071020;font-family:Poppins;
+  box-shadow:0 8px 30px rgba(124,92,255,0.18), inset 0 -6px 18px rgba(255,255,255,0.06);
+}
+.headline h1{
+  margin:0;font-size:28px;letter-spacing:-0.4px;
+  display:flex;gap:8px;align-items:center;
+}
+.headline p{margin:8px 0 0;color:var(--muted);max-width:58ch}
+.profile-card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  border-radius:18px;padding:20px;backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(2,6,23,0.6);
+  display:flex;align-items:center;gap:14px;border:1px solid rgba(255,255,255,0.03);
+}
+.avatar{
+  width:110px;height:110px;border-radius:16px;overflow:hidden;flex:0 0 110px;border:3px solid rgba(255,255,255,0.04);
+  display:inline-grid;place-items:center;background:linear-gradient(180deg,#07102a,#0b1220);
+}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.meta{flex:1}
+.meta h3{margin:0;font-size:18px}
+.meta p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.controls{display:flex;gap:8px;margin-top:12px}
+.btn{
+  background:linear-gradient(90deg,var(--accent),#28c3ff);
+  border:none;padding:10px 14px;border-radius:10px;color:#041023;font-weight:700;cursor:pointer;font-size:13px;
+  box-shadow:0 6px 20px rgba(124,92,255,0.14);
+}
+.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:9px 12px;border-radius:10px;font-weight:600;cursor:pointer}
+.section{margin-top:36px;padding:28px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.03)}
+.grid-2{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+.about-text h2{font-family:Poppins;margin:0 0 6px;font-size:22px}
+.about-text p{color:var(--muted);margin:0 0 12px}
+.skills{display:flex;gap:8px;flex-wrap:wrap}
+.skill{background:var(--glass);padding:8px 12px;border-radius:999px;color:var(--muted);font-weight:600;font-size:13px;border:1px solid rgba(255,255,255,0.02)}
+.side-card{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.03)}
+.timeline{display:flex;flex-direction:column;gap:12px}
+.t-item{display:flex;gap:12px;align-items:flex-start}
+.t-dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--accent),#28c3ff);flex:0 0 12px;margin-top:6px}
+.t-body{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:14px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:14px;padding:14px;border:1px solid rgba(255,255,255,0.03);transition:transform .28s,box-shadow .28s}
+.card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(2,6,23,0.6)}
+.card h3{margin:0 0 8px;font-size:16px}
+.card p{margin:0 0 12px;color:var(--muted);font-size:13px}
+.tag{display:inline-block;font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02);color:var(--muted);margin-right:6px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.stat{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px;border-radius:12px;min-width:120px;text-align:center;border:1px solid rgba(255,255,255,0.02)}
+.stat b{display:block;font-size:20px}
+.contact{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.footer{
+  position:fixed;left:0;right:0;bottom:12px;display:flex;justify-content:center;pointer-events:none
+}
+.floating{
+  pointer-events:auto;background:linear-gradient(90deg,var(--accent),#28c3ff);color:#041023;padding:10px 14px;border-radius:999px;font-weight:700;border:none;box-shadow:0 12px 40px rgba(124,92,255,0.16);
+  transform:translateY(0);transition:transform .28s;
+}
+.floating:hover{transform:translateY(-6px)}
+@media (max-width:980px){
+  .header{grid-template-columns:1fr;gap:18px;padding:18px}
+  .grid-2{grid-template-columns:1fr}
+  .profile-card{justify-content:flex-start}
+  .avatar{width:88px;height:88px;flex:0 0 88px}
+  .headline h1{font-size:22px}
+  .container{padding:18px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <div>
+      <div class="brand">
+        <div class="logo">XXX</div>
+        <div class="headline">
+          <h1>xxx — Frontend & UI Engineer</h1>
+          <p>Crafting delightful, accessible, and high-performance web experiences. I blend design sensibility with engineering rigor to ship polished products.</p>
+        </div>
+      </div>
+      <div style="margin-top:18px" class="section about-intro">
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <div class="skill">HTML</div>
+          <div class="skill">CSS</div>
+          <div class="skill">JavaScript</div>
+          <div class="skill">React</div>
+          <div class="skill">TypeScript</div>
+          <div class="skill">Node.js</div>
+          <div class="skill">Figma</div>
+          <div class="skill">Accessibility</div>
+          <div class="skill">Performance</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="profile-card">
+      <div class="avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2f6f9a6f0d3a6a0a2a3b3b3c3d3e3f4a" alt="xxx"></div>
+      <div class="meta">
+        <h3>xxx</h3>
+        <p>Senior Web Developer focused on frontend architecture, animations, and delightful micro-interactions.</p>
+        <div class="controls">
+          <button class="btn" onclick="scrollToSection('projects')">View Projects</button>
+          <button class="ghost" onclick="scrollToSection('contact')">Contact</button>
+        </div>
+      </div>
+    </aside>
+  </header>
+
+  <section class="section grid-2" id="about">
+    <div class="about-text">
+      <h2>About Me</h2>
+      <p>I build beautiful user interfaces and reliable frontend systems. Over the past 6+ years I have designed and implemented responsive applications, optimized load performance, and championed accessibility across teams. I enjoy turning complex problems into simple, elegant solutions and mentoring junior developers.</p>
+
+      <h3 style="margin-top:14px;font-family:Poppins">Background & Education</h3>
+      <p style="color:var(--muted);margin-bottom:8px">B.Tech in Computer Science • University of Kerala • 2019</p>
+
+      <h3 style="margin-top:10px;font-family:Poppins">Professional Experience</h3>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-dot"></div>
+          <div class="t-body">
+            <div style="font-weight:700">Senior Frontend Engineer • Acme Apps</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:6px">2023 — Present</div>
+            <div style="color:var(--muted);margin-top:8px">Lead UI initiatives, improved bundle sizes by 38%, created design-system tokens and component library used across 5 products.</div>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-dot"></div>
+          <div class="t-body">
+            <div style="font-weight:700">Frontend Developer • PixelWorks</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:6px">2020 — 2023</div>
+            <div style="color:var(--muted);margin-top:8px">Built interactive dashboards and data-visualizations, introduced automated testing and accessibility audits, and shipped multiple A/B experiments.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side-card">
+      <h3 style="margin:0 0 8px;font-family:Poppins">Key Achievements</h3>
+      <div style="color:var(--muted);font-size:14px;margin-bottom:12px">Selected highlights that show impact and craft.</div>
+      <div class="stats">
+        <div class="stat">
+          <b>38%</b>
+          <div style="color:var(--muted);font-size:13px">Bundle reduction</div>
+        </div>
+        <div class="stat">
+          <b>120+</b>
+          <div style="color:var(--muted);font-size:13px">Components built</div>
+        </div>
+        <div class="stat">
+          <b>10ms</b>
+          <div style="color:var(--muted);font-size:13px">Interactive start (TBT)</div>
+        </div>
+      </div>
+
+      <h4 style="margin-top:14px;font-family:Poppins">Tools & Workflow</h4>
+      <p style="color:var(--muted);font-size:13px">Figma • Storybook • Git • Jest • Cypress • Vite • Webpack • Lighthouse</p>
+    </aside>
+  </section>
+
+  <section class="section" id="projects">
+    <h2 style="margin:0 0 10px;font-family:Poppins">Selected Projects</h2>
+    <p style="color:var(--muted);margin:0 0 18px">A mix of product features, internal tooling, and UI experiments.</p>
+
+    <div class="projects-grid">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:start">
+          <h3>Realtime Dashboard</h3>
+          <div class="tag">React • WebSocket</div>
+        </div>
+        <p>Performance-first dashboard for monitoring live telemetry with virtualized lists and adaptive rendering.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="display:flex;gap:8px">
+            <div class="tag">Perf</div>
+            <div class="tag">A11y</div>
+          </div>
+          <button class="ghost" onclick="openDemo('https://example.com')">Live</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Design System</h3>
+        <p>Atomic component library with tokens, themes, and Storybook docs used across multiple teams.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="display:flex;gap:8px">
+            <div class="tag">Storybook</div>
+            <div class="tag">TypeScript</div>
+          </div>
+          <button class="ghost" onclick="openDemo('https://example.com')">Repo</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Motion Microsite</h3>
+        <p>Playful interactive microsite with SVG-driven animations and scroll-linked motion.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="display:flex;gap:8px">
+            <div class="tag">GSAP</div>
+            <div class="tag">SVG</div>
+          </div>
+          <button class="ghost" onclick="openDemo('https://example.com')">Open</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>CLI Dev Tools</h3>
+        <p>Small Node-based utilities that automate build checks, release notes, and changelog generation.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="display:flex;gap:8px">
+            <div class="tag">Node</div>
+            <div class="tag">Automation</div>
+          </div>
+          <button class="ghost" onclick="openDemo('https://example.com')">Code</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="accomplishments" style="margin-top:26px">
+    <h2 style="margin:0 0 10px;font-family:Poppins">Accomplishments & Certifications</h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+      <div class="tag">Certified Frontend Specialist — 2024</div>
+      <div class="tag">Web Performance Optimization Course</div>
+      <div class="tag">Speaker: JSConf Local 2023</div>
+      <div class="tag">Open Source: 40+ PRs</div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" style="margin-top:26px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+      <div>
+        <h2 style="margin:0 0 6px;font-family:Poppins">Let's build something</h2>
+        <p style="color:var(--muted);margin:0 0 12px">Available for freelance and full-time roles. I love collaborating on ambitious, user-first products.</p>
+        <div class="contact">
+          <a href="mailto:xxx@example.com" style="text-decoration:none"><button class="floating">Email Me</button></a>
+          <a href="#" style="text-decoration:none"><button class="ghost">Download CV</button></a>
+          <a href="#" style="text-decoration:none"><button class="ghost">LinkedIn</button></a>
+        </div>
+      </div>
+
+      <div style="min-width:280px" class="side-card">
+        <h4 style="margin:0 0 10px;font-family:Poppins">Quick Contact</h4>
+        <div style="color:var(--muted);font-size:14
